@@ -3558,6 +3558,11 @@ void mcpwm_foc_adc_int_handler(void *p, uint32_t flags) {
 		id_set_tmp -= motor_now->m_i_fw_set;
 		iq_set_tmp -= SIGN(mod_q) * motor_now->m_i_fw_set * conf_now->foc_fw_q_current_factor;
 
+		if(conf_now->direct_iq_control){
+			id_set_tmp = conf_now->id_setpoint;
+			iq_set_tmp = conf_now->iq_setpoint; 
+		}
+		
 		// Apply current limits
 		// TODO: Consider D axis current for the input current as well. Currently this is done using
 		// l_in_current_map_start in update_override_limits.

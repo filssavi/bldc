@@ -1648,6 +1648,21 @@ void mc_interface_override_wheel_speed(bool ovr, float speed) {
 	m_wheel_speed_override_value = speed;
 }
 
+float mc_interface_set_direct_dq_control(bool set) {
+	volatile motor_if_state_t *motor = motor_now();
+	motor->m_conf.direct_iq_control = set;
+}
+
+float mc_interface_set_id_reference(float ref){
+	volatile motor_if_state_t *motor = motor_now();
+	motor->m_conf.id_setpoint = ref;
+}
+
+float mc_interface_set_iq_reference(float ref){
+	volatile motor_if_state_t *motor = motor_now();
+	motor->m_conf.iq_setpoint = ref;
+}
+
 setup_values mc_interface_get_setup_values(void) {
 	setup_values val = {0, 0, 0, 0, 0, 0, 0};
 	val.num_vescs = 1;

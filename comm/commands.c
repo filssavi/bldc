@@ -506,6 +506,24 @@ void commands_process_packet(unsigned char *data, unsigned int len,
 		timeout_reset();
 	} break;
 
+	case COMM_SET_DIRECT_IDQ_CONTROL: {
+		int32_t ind = 0;
+		bool enable = buffer_get_int32(data, &ind)==1;
+		mc_interface_set_direct_dq_control(enable);
+	} break;
+
+	case COMM_SET_DIRECT_ID_REFERENCE: {
+		int32_t ind = 0;
+		mc_interface_set_id_reference((float)buffer_get_int32(data, &ind) / 1000.0);
+		timeout_reset();
+	} break;
+
+	case COMM_SET_DIRECT_IQ_REFERENCE: {
+		int32_t ind = 0;
+		mc_interface_set_iq_reference((float)buffer_get_int32(data, &ind) / 1000.0);
+		timeout_reset();
+	} break;
+
 	case COMM_SET_POS: {
 		int32_t ind = 0;
 		mc_interface_set_pid_pos((float)buffer_get_int32(data, &ind) / 1000000.0);
