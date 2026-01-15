@@ -477,6 +477,19 @@ void commands_process_packet(unsigned char *data, unsigned int len,
 			status |= timeout_kill_sw_active() << 1;
 			send_buffer[ind++] = status;
 		}
+		if (mask & ((uint32_t)1 << 22)) {
+			buffer_append_float32(send_buffer, mc_interface_id_target(), 1e3, &ind);
+		}
+		if (mask & ((uint32_t)1 << 23)) {
+			buffer_append_float32(send_buffer, mc_interface_iq_target(), 1e3, &ind);
+		}
+		if (mask & ((uint32_t)1 << 24)) {
+			buffer_append_float32(send_buffer, mc_interface_id_error(), 1e3, &ind);
+		}
+		if (mask & ((uint32_t)1 << 25)) {
+			buffer_append_float32(send_buffer, mc_interface_iq_error(), 1e3, &ind);
+		}
+
 
 		reply_func(send_buffer, ind);
 		mempools_free_packet_buffer(send_buffer);

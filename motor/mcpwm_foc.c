@@ -1269,6 +1269,47 @@ float mcpwm_foc_get_id(void) {
 }
 
 /**
+ * Get the direct axis Target current.
+ *
+ * @return
+ * The D axis current.
+ */
+float mcpwm_foc_get_id_target(void) {
+	return get_motor_now()->m_motor_state.id_target;
+}
+
+/**
+ * Get the quadrature axis Target current.
+ *
+ * @return
+ * The D axis current.
+ */
+float mcpwm_foc_get_iq_target(void) {
+	return get_motor_now()->m_motor_state.iq_target;
+}
+
+/**
+ * Get the direct axis Target current.
+ *
+ * @return
+ * The D axis current.
+ */
+float mcpwm_foc_get_id_error(void) {
+	return get_motor_now()->m_motor_state.id_error;
+}
+
+/**
+ * Get the direct axis Target current.
+ *
+ * @return
+ * The D axis current.
+ */
+float mcpwm_foc_get_iq_error(void) {
+	return get_motor_now()->m_motor_state.iq_error;
+}
+
+
+/**
  * Get the quadrature axis motor current.
  *
  * @return
@@ -4544,6 +4585,10 @@ static void control_current(motor_all_state_t *motor, float dt) {
 
 	float Ierr_d = state_m->id_target - state_m->id;
 	float Ierr_q = state_m->iq_target - state_m->iq;
+
+	state_m->id_error = Ierr_d;
+	state_m->iq_error = Ierr_q;
+
 
 	float ki = conf_now->foc_current_ki;
 	if (conf_now->foc_temp_comp) {

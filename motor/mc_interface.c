@@ -69,6 +69,10 @@ typedef struct {
 	float m_input_current_iterations;
 	float m_motor_id_sum;
 	float m_motor_iq_sum;
+	float m_motor_id_target;
+	float m_motor_iq_target;
+	float m_motor_id_error;
+	float m_motor_iq_error;
 	float m_motor_id_iterations;
 	float m_motor_iq_iterations;
 	float m_motor_vd_sum;
@@ -1648,19 +1652,34 @@ void mc_interface_override_wheel_speed(bool ovr, float speed) {
 	m_wheel_speed_override_value = speed;
 }
 
-float mc_interface_set_direct_dq_control(bool set) {
+void mc_interface_set_direct_dq_control(bool set) {
 	volatile motor_if_state_t *motor = motor_now();
 	motor->m_conf.direct_iq_control = set;
 }
 
-float mc_interface_set_id_reference(float ref){
+void mc_interface_set_id_reference(float ref){
 	volatile motor_if_state_t *motor = motor_now();
 	motor->m_conf.id_setpoint = ref;
 }
 
-float mc_interface_set_iq_reference(float ref){
+void mc_interface_set_iq_reference(float ref){
 	volatile motor_if_state_t *motor = motor_now();
 	motor->m_conf.iq_setpoint = ref;
+}
+
+
+float mc_interface_id_target(void){
+	return motor_now()->m_motor_id_target;
+}
+float mc_interface_iq_target(void){
+	return motor_now()->m_motor_iq_target;
+}
+
+float mc_interface_id_error(void){
+	return motor_now()->m_motor_id_error;
+}
+float mc_interface_iq_error(void){
+	return motor_now()->m_motor_iq_error;
 }
 
 setup_values mc_interface_get_setup_values(void) {
@@ -1968,6 +1987,11 @@ void mc_interface_mc_timer_isr(bool is_second_motor) {
 	motor->m_motor_vq_sum += mcpwm_foc_get_vq();
 	motor->m_motor_vd_iterations++;
 	motor->m_motor_vq_iterations++;
+
+	motor->m_motor_id_target = mcpwm_foc_get_id_target();
+	motor->m_motor_iq_target = mcpwm_foc_get_iq_target();
+	motor->m_motor_id_error = mcpwm_foc_get_id_error();
+	motor->m_motor_iq_error = mcpwm_foc_get_iq_error();
 
 	// Current fault code
 	if (conf_now->l_slow_abs_current) {

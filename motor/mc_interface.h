@@ -97,10 +97,15 @@ float mc_interface_get_speed(void);
 float mc_interface_get_distance(void);
 float mc_interface_get_distance_abs(void);
 void mc_interface_override_wheel_speed(bool ovr, float speed);
-float mc_interface_set_direct_dq_control(bool set);
-float mc_interface_set_id_reference(float ref);
-float mc_interface_set_iq_reference(float ref);
+void mc_interface_set_direct_dq_control(bool set);
+void mc_interface_set_id_reference(float ref);
+void mc_interface_set_iq_reference(float ref);
 
+float mc_interface_id_target(void);
+float mc_interface_iq_target(void);
+
+float mc_interface_id_error(void);
+float mc_interface_iq_error(void);
 
 setup_values mc_interface_get_setup_values(void);
 volatile gnss_data *mc_interface_gnss(void);

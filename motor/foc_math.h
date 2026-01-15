@@ -37,6 +37,8 @@ typedef struct {
 	float id_target;
 	bool id_override_hfi;
 	float iq_target;
+	float id_error;
+	float iq_error;
 	float max_duty;
 	float duty_now;
 	float phase;
